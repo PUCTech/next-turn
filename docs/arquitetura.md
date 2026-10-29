@@ -188,9 +188,9 @@ A consulta ao catálogo e a utilização dos filtros não exigirão autenticaç�
 
 ### 3.2. Fluxo de Autenticação
 
-A autenticação dos usuários será gerenciada pelo backend desenvolvido com FastAPI, enquanto o frontend será responsável por disponibilizar as interfaces de cadastro, login e logout.
+A autenticação dos usuários será implementada no backend FastAPI, utilizando JSON Web Tokens (JWT) associados a sessões armazenadas no PostgreSQL.
 
-O PostgreSQL será utilizado para armazenar os dados necessários à identificação dos usuários, incluindo suas credenciais protegidas.
+O frontend será responsável por disponibilizar as interfaces de cadastro, login e logout, enquanto o backend realizará a validação das credenciais, a emissão e verificação dos tokens e o gerenciamento das sessões.
 
 A autenticação será exigida para a utilização do assistente de inteligência artificial. As funcionalidades de consulta ao catálogo, busca, filtragem e visualização dos detalhes dos jogos permanecerão públicas.
 
@@ -208,29 +208,39 @@ Após a conclusão do cadastro, o backend retornará uma resposta informando o r
 
 O login será realizado mediante o envio do endereço de e-mail e da senha informados pelo usuário ao backend.
 
-O FastAPI deverá localizar o usuário correspondente no banco de dados e verificar se a senha fornecida corresponde ao hash armazenado.
+O FastAPI deverá localizar o usuário correspondente no PostgreSQL e verificar se a senha fornecida corresponde ao hash armazenado.
 
-Quando as credenciais forem válidas, o backend estabelecerá um mecanismo de autenticação que permitirá identificar o usuário nas solicitações posteriores.
+Quando as credenciais forem válidas, o backend criará um registro de sessão no banco de dados e emitirá um JWT assinado, contendo as informações necessárias para identificar o usuário e a sessão correspondente.
 
-Esse mecanismo deverá possuir um período de validade definido e permitir que o usuário permaneça autenticado durante sua sessão.
+O JWT utilizará um identificador de usuário (`sub`), um identificador de sessão (`sid`) e um prazo de expiração (`exp`).
+
+Tanto o JWT quanto a sessão terão validade fixa de 24 horas, contadas a partir do login. Não será implementado um mecanismo de renovação automática por meio de refresh tokens no MVP.
+
+O sistema permitirá que um mesmo usuário mantenha múltiplas sessões simultâneas, cada uma identificada individualmente.
+
+A estratégia de armazenamento e transporte do JWT no navegador será definida antes da implementação da integração de autenticação entre frontend e backend, considerando os requisitos de segurança e a infraestrutura de publicação.
 
 Quando as credenciais forem inválidas, o backend deverá recusar a autenticação e retornar uma resposta apropriada, sem revelar informações sensíveis.
-
-A estratégia específica de gerenciamento das sessões será definida considerando a segurança, a simplicidade de implementação e a integração entre frontend e backend.
 
 #### 3.2.3. Controle de Acesso e Logout
 
 As funcionalidades protegidas deverão verificar a autenticação das requisições antes de executar suas operações.
 
+O FastAPI será responsável por validar a assinatura e a expiração do JWT, identificar a sessão correspondente e consultar seu estado no PostgreSQL.
+
+O acesso somente será autorizado quando o token estiver válido e a sessão associada pertencer ao usuário identificado, não estiver expirada e não tiver sido revogada.
+
 No MVP, essa verificação será necessária principalmente para as solicitações destinadas ao assistente de inteligência artificial.
 
-Quando uma requisição não apresentar uma autenticação válida, o backend deverá recusar o acesso à funcionalidade protegida.
+Quando o usuário realizar logout, o backend deverá revogar a sessão atual no PostgreSQL, impedindo que o JWT associado continue autorizando operações protegidas.
 
-O logout deverá encerrar o estado de autenticação do usuário e impedir que sua sessão encerrada continue autorizando operações protegidas.
+A credencial também deverá ser descartada do navegador, conforme o mecanismo de armazenamento adotado.
 
-O mecanismo de autenticação escolhido deverá contemplar a expiração e o encerramento das sessões, conforme os requisitos de segurança estabelecidos para a aplicação.
+O encerramento de uma sessão não deverá invalidar automaticamente outras sessões ativas do mesmo usuário.
 
-O encerramento da sessão não deverá comprometer a utilização das funcionalidades públicas do Next Turn.
+Após a expiração do JWT ou da sessão, será necessário realizar um novo login para acessar as funcionalidades protegidas.
+
+O encerramento ou a expiração da sessão não deverá comprometer a utilização das funcionalidades públicas do Next Turn.
 
 ### 3.3. Fluxo do Assistente de Inteligência Artificial
 
