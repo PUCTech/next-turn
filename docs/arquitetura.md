@@ -48,6 +48,35 @@ As funções de consulta deverão reutilizar as regras de filtragem estabelecida
 
 A escolha definitiva da estratégia de integração com o Gemini será realizada após uma validação prática, considerando a confiabilidade das consultas, a complexidade de implementação, o consumo da API e os requisitos do MVP.
 
+```mermaid
+flowchart LR
+    U["Usuário<br/>Navegador web"]
+
+    subgraph V["Frontend — Vercel"]
+        FE["Next.js<br/>Catálogo, filtros e interface do assistente"]
+    end
+
+    subgraph R["Backend — Render"]
+        BE["FastAPI<br/>API, validação e autenticação"]
+        SERV["Serviços<br/>Consultas, filtros e recomendações"]
+        ORM["SQLAlchemy<br/>Acesso aos dados"]
+
+        BE --> SERV
+        SERV --> ORM
+    end
+
+    subgraph S["Banco de Dados — Supabase"]
+        PG[("PostgreSQL<br/>games, users e user_sessions")]
+    end
+
+    GEM["Google Gemini API"]
+
+    U <--> FE
+    FE <-->|"HTTP / JSON"| BE
+    ORM <-->|"Consultas e gravações"| PG
+    SERV <-->|"Contexto do catálogo e respostas"| GEM
+```
+
 ### 1.3. Princípios da Arquitetura
 
 A organização do sistema seguirá os seguintes princípios:
