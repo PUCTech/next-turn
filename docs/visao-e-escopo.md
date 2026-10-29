@@ -99,7 +99,8 @@ Os jogos serão previamente selecionados e cadastrados no banco de dados, utiliz
 Permitir que os usuários pesquisem jogos pelo nome e filtrem os resultados conforme critérios objetivos, inicialmente:
 
 - Quantidade de jogadores;
-- Duração máxima estimada da partida.
+- Duração mínima desejada;
+- Duração máxima desejada.
 
 Os mecanismos de busca e filtragem deverão permitir a combinação dos critérios selecionados.
 
@@ -189,7 +190,7 @@ A aplicação deverá permitir que o usuário:
 
 2. **Pesquise jogos:** localizar títulos disponíveis no catálogo por meio de uma busca textual pelo nome.
 
-3. **Utilize filtros:** filtrar os jogos por quantidade de jogadores e duração estimada da partida, incluindo a combinação desses critérios.
+3. **Utilize filtros:** filtrar os jogos por quantidade de jogadores e duração mínima e/ou máxima desejada, incluindo a combinação desses critérios.
 
 4. **Consulte detalhes:** acessar, por meio de um modal, informações adicionais sobre determinado jogo, incluindo suas características, descrição e resumo de como jogar.
 
@@ -253,12 +254,12 @@ Durante o planejamento inicial do Next Turn, foram identificadas algumas questõ
 
 As principais questões em aberto são:
 
-- **Fonte dos dados:** definir como serão obtidas as informações e imagens dos jogos, considerando a confiabilidade das fontes, as condições de utilização dos conteúdos e a padronização dos dados.
+- **Utilização de imagens:** verificar a disponibilidade de imagens dos jogos que possam ser utilizadas no catálogo, considerando suas licenças e eventuais restrições de utilização.
 
 - **Estratégia de integração com IA:** definir como o backend recuperará as informações relevantes do catálogo e as fornecerá ao Gemini, garantindo recomendações e comparações coerentes com os dados disponíveis.
 
 - **Infraestrutura e publicação:** definir as configurações necessárias para executar e publicar a aplicação utilizando as tecnologias e os serviços estabelecidos, considerando suas limitações e os recursos disponíveis.
 
-Essas questões serão aprofundadas durante as próximas etapas de planejamento, especialmente na definição dos requisitos, da arquitetura e da modelagem de dados.
+Essas questões serão aprofundadas durante as próximas etapas de desenvolvimento, especialmente na definição da arquitetura e da modelagem de dados.
 
 As decisões tomadas deverão ser registradas na documentação correspondente, mantendo a consistência entre o planejamento e a implementação.
