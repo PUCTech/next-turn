@@ -1,0 +1,21 @@
+# Dependências
+node_modules/
+
+# Arquivos gerados pelo Next.js
+.next/
+out/
+
+# Variáveis de ambiente
+.env
+.env.*
+!.env.example
+
+# Arquivos temporários
+*.log
+
+# Arquivos de desenvolvimento
+.vscode/
+.idea/
+
+# Git
+.git/

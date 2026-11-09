@@ -117,9 +117,16 @@ O Next Turn está organizado como um monorepositório, contendo frontend, backen
 
 ```text
 next-turn/
-├── frontend/       # Aplicação Next.js
-├── backend/        # API FastAPI
-├── docs/           # Documentação do projeto
+├── frontend/
+│   ├── Dockerfile
+│   ├── .dockerignore
+│   └── ...
+├── backend/
+│   ├── Dockerfile
+│   ├── .dockerignore
+│   └── ...
+├── docs/
+├── docker-compose.yml
 ├── .gitignore
 └── README.md
 ```
@@ -132,7 +139,90 @@ O PostgreSQL, hospedado no Supabase, será utilizado para armazenar as informaç
 
 As estruturas internas de `frontend/` e `backend/` serão ampliadas conforme o desenvolvimento, seguindo a organização definida no documento de arquitetura.
 
-## 10. Documentação
+## 10. Ambiente de desenvolvimento com Docker
+
+O Next Turn utiliza Docker e Docker Compose para padronizar o ambiente de desenvolvimento, permitindo a execução do frontend Next.js e do backend FastAPI em contêineres separados.
+
+### 10.1. Pré-requisitos
+
+Para executar o projeto utilizando Docker, é necessário ter instalado:
+
+- Docker Engine;
+- Docker Compose.
+
+Não é necessário instalar manualmente as dependências do Next.js ou do FastAPI no computador, pois elas serão instaladas durante a construção das respectivas imagens Docker.
+
+### 10.2. Iniciando o ambiente
+
+Na raiz do repositório, execute:
+
+```bash
+docker compose up --build
+```
+
+Esse comando construirá as imagens Docker, caso necessário, e iniciará os dois serviços definidos no arquivo `docker-compose.yml`.
+
+Após a inicialização, as aplicações estarão disponíveis nos seguintes endereços:
+
+| Serviço | Endereço |
+|---|---|
+| Frontend (Next.js) | http://localhost:3000 |
+| Backend (FastAPI) | http://localhost:8000 |
+| Health check da API | http://localhost:8000/health |
+| Documentação da API (Swagger) | http://localhost:8000/docs |
+
+As portas estão configuradas para acesso local, utilizando o endereço `127.0.0.1`.
+
+**Observação:** dependendo das permissões configuradas no sistema operacional, pode ser necessário executar os comandos Docker com `sudo`.
+
+### 10.3. Atualização automática durante o desenvolvimento
+
+O ambiente utiliza *bind mounts* para disponibilizar os arquivos do projeto dentro dos respectivos contêineres.
+
+Dessa forma, alterações realizadas no código-fonte são refletidas automaticamente durante o desenvolvimento:
+
+- **Frontend:** o servidor de desenvolvimento do Next.js detecta alterações e atualiza a aplicação.
+- **Backend:** o Uvicorn detecta modificações nos arquivos Python e reinicia automaticamente o servidor FastAPI.
+
+Alterações apenas no código-fonte não exigem a reconstrução das imagens Docker.
+
+Entretanto, modificações nas dependências, nos Dockerfiles ou em determinadas configurações podem exigir uma nova construção:
+
+```bash
+docker compose up --build
+```
+
+### 10.4. Encerrando o ambiente
+
+Para interromper os serviços, pressione `Ctrl + C` no terminal em que o Docker Compose está sendo executado.
+
+Em seguida, execute:
+
+```bash
+docker compose down
+```
+
+Esse comando encerra e remove os contêineres e a rede criada pelo Docker Compose.
+
+Os volumes nomeados utilizados pelo frontend são preservados, permitindo reutilizar os arquivos armazenados neles nas próximas execuções.
+
+Para consultar o estado dos serviços, utilize:
+
+```bash
+docker compose ps
+```
+
+### 10.5. Observações
+
+A configuração atual do Docker Compose é destinada exclusivamente ao ambiente de desenvolvimento local.
+
+O banco de dados PostgreSQL será hospedado no Supabase, portanto não será necessário executar um contêiner específico para o banco de dados.
+
+A comunicação HTTP entre frontend e backend será implementada em uma etapa posterior do desenvolvimento.
+
+As configurações de implantação em produção, incluindo Vercel e Render, também não fazem parte desta configuração inicial.
+
+## 11. Documentação
 
 As decisões de planejamento, arquitetura e implementação do Next Turn estão registradas nos seguintes documentos:
 
