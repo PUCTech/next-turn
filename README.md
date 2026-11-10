@@ -86,7 +86,7 @@ Para manter o foco na entrega do MVP, as seguintes funcionalidades estão previs
 - **Conteúdos audiovisuais:** integrar vídeos demonstrativos e outros materiais relacionados aos jogos.
 - **Mapa de locais para jogar:** identificar ludotecas, cafés e espaços públicos destinados aos jogos.
 - **Comparação de preços:** integrar informações sobre lojas e preços dos jogos.
-- **Agenda de eventos:** divulgar encontros, campeonatos e eventos relacionados a jogos de mesa.
+- **Agenda de eventos:** divulgar encontros, campeonatos e eventos relacionados a jogos de mesa e cartas.
 - **Ampliação do catálogo:** incluir outras modalidades de jogos de mesa e expandir a quantidade de títulos disponíveis.
 
 Essas possibilidades não representam compromissos de implementação e poderão ser reavaliadas conforme a evolução do projeto e o interesse dos usuários.
@@ -122,6 +122,11 @@ next-turn/
 │   ├── .dockerignore
 │   └── ...
 ├── backend/
+│   ├── app/
+│   │   └── db/
+│   │       ├── __init__.py
+│   │       └── session.py
+│   ├── .env.example
 │   ├── Dockerfile
 │   ├── .dockerignore
 │   └── ...
@@ -152,7 +157,62 @@ Para executar o projeto utilizando Docker, é necessário ter instalado:
 
 Não é necessário instalar manualmente as dependências do Next.js ou do FastAPI no computador, pois elas serão instaladas durante a construção das respectivas imagens Docker.
 
-### 10.2. Iniciando o ambiente
+### 10.2. Configuração do banco de dados
+
+O Next Turn utiliza PostgreSQL hospedado no Supabase. O backend FastAPI acessa o banco por meio do SQLAlchemy e do driver Psycopg 3.
+
+O projeto Supabase utilizado nesta etapa destina-se ao **ambiente de desenvolvimento**. O ambiente de produção será configurado separadamente.
+
+Antes de iniciar os contêineres:
+
+1. Obtenha com a equipe as credenciais do banco de desenvolvimento, por um meio seguro.
+2. Crie o arquivo `backend/.env` a partir do arquivo de exemplo:
+
+   ```bash
+   cp backend/.env.example backend/.env
+   ```
+
+3. No arquivo `backend/.env`, configure `DATABASE_URL` com a string de conexão do **Session Pooler** do Supabase (porta `5432`).
+4. Use o prefixo `postgresql+psycopg://` para selecionar o driver Psycopg 3 e exija SSL na conexão.
+
+Formato ilustrativo, sem credenciais reais:
+
+```dotenv
+DATABASE_URL=postgresql+psycopg://USUARIO:SENHA@HOST:5432/postgres?sslmode=require
+```
+
+O arquivo `backend/.env` contém informações sensíveis e **não deve ser versionado**. O arquivo `backend/.env.example` documenta as variáveis necessárias, sem incluir credenciais reais.
+
+O Docker Compose utiliza `env_file` para carregar as variáveis de `backend/.env` no contêiner do backend. Assim, o Python pode ler `DATABASE_URL` pelas variáveis de ambiente, sem precisar abrir o arquivo `.env` diretamente.
+
+Se a senha contiver caracteres reservados em URLs, eles deverão ser codificados adequadamente na string de conexão. Não compartilhe a URL completa em logs, capturas de tela ou Pull Requests.
+
+#### Verificando a conexão com o Supabase
+
+Com o Docker configurado, execute na raiz do repositório:
+
+```bash
+sudo docker compose run --rm --no-deps backend python -c '
+from sqlalchemy import text
+from app.db.session import SessionLocal
+
+with SessionLocal() as session:
+    result = session.execute(text("SELECT 1"))
+    print("Resultado da consulta:", result.scalar_one())
+'
+```
+
+O resultado esperado é:
+
+```text
+Resultado da consulta: 1
+```
+
+Esse comando confirma que o backend consegue autenticar no PostgreSQL e executar uma consulta simples, sem criar tabelas ou modificar dados.
+
+A aplicação obtém o endereço do banco por meio de `DATABASE_URL`. Portanto, diferentes ambientes podem utilizar instâncias PostgreSQL distintas sem alterar o código-fonte; **a configuração de produção não faz parte desta etapa**.
+
+### 10.3. Iniciando o ambiente
 
 Na raiz do repositório, execute:
 
@@ -175,7 +235,7 @@ As portas estão configuradas para acesso local, utilizando o endereço `127.0.0
 
 **Observação:** dependendo das permissões configuradas no sistema operacional, pode ser necessário executar os comandos Docker com `sudo`.
 
-### 10.3. Atualização automática durante o desenvolvimento
+### 10.4. Atualização automática durante o desenvolvimento
 
 O ambiente utiliza *bind mounts* para disponibilizar os arquivos do projeto dentro dos respectivos contêineres.
 
@@ -192,7 +252,7 @@ Entretanto, modificações nas dependências, nos Dockerfiles ou em determinadas
 docker compose up --build
 ```
 
-### 10.4. Encerrando o ambiente
+### 10.5. Encerrando o ambiente
 
 Para interromper os serviços, pressione `Ctrl + C` no terminal em que o Docker Compose está sendo executado.
 
@@ -212,15 +272,15 @@ Para consultar o estado dos serviços, utilize:
 docker compose ps
 ```
 
-### 10.5. Observações
+### 10.6. Observações
 
 A configuração atual do Docker Compose é destinada exclusivamente ao ambiente de desenvolvimento local.
 
-O banco de dados PostgreSQL será hospedado no Supabase, portanto não será necessário executar um contêiner específico para o banco de dados.
+O banco de dados PostgreSQL é hospedado no Supabase, portanto não é necessário executar um contêiner específico para o banco de dados.
 
-A comunicação HTTP entre frontend e backend será implementada em uma etapa posterior do desenvolvimento.
+A comunicação HTTP básica entre frontend e backend foi implementada e pode ser verificada pelo health check da API.
 
-As configurações de implantação em produção, incluindo Vercel e Render, também não fazem parte desta configuração inicial.
+As configurações de implantação em produção, incluindo Vercel e Render, não fazem parte desta configuração inicial.
 
 ## 11. Documentação
 
