@@ -295,3 +295,11 @@ As decisões de planejamento, arquitetura e implementação do Next Turn estão 
 Esses documentos apresentam os requisitos funcionais e não funcionais, as decisões arquiteturais, a modelagem das entidades e os limites estabelecidos para o MVP.
 
 Eles deverão ser consultados durante o desenvolvimento para garantir a consistência entre a implementação e o planejamento do projeto.
+
+## Migrações de Banco de Dados (Alembic)
+
+Comandos para gerenciar as migrações do PostgreSQL através do Docker Compose:
+
+- **Consultar versão atual aplicada:**
+  ```bash
+  docker compose run --rm backend alembic current
