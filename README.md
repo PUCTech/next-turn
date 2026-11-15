@@ -296,10 +296,10 @@ Esses documentos apresentam os requisitos funcionais e não funcionais, as decis
 
 Eles deverão ser consultados durante o desenvolvimento para garantir a consistência entre a implementação e o planejamento do projeto.
 
-## Migrações de Banco de Dados (Alembic)
+## 12. Migrações de banco de dados com Alembic
 
-Comandos para gerenciar as migrações do PostgreSQL através do Docker Compose:
+Comandos para gerenciar o esquema do banco de dados PostgreSQL no contêiner do backend:
 
-- **Consultar versão atual aplicada:**
+- **Consultar a revisão aplicada:**
   ```bash
-  docker compose run --rm backend alembic current
+  docker compose run --rm --no-deps backend alembic current
