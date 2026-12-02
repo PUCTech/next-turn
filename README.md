@@ -295,3 +295,37 @@ As decisões de planejamento, arquitetura e implementação do Next Turn estão 
 Esses documentos apresentam os requisitos funcionais e não funcionais, as decisões arquiteturais, a modelagem das entidades e os limites estabelecidos para o MVP.
 
 Eles deverão ser consultados durante o desenvolvimento para garantir a consistência entre a implementação e o planejamento do projeto.
+
+## 12. Migrações de banco de dados com Alembic
+
+Comandos para gerenciar o esquema do banco de dados PostgreSQL no contêiner do backend:
+
+- **Consultar a revisão aplicada:**
+```bash
+docker compose run --rm --no-deps backend alembic current
+```
+
+- **Consultar o histórico de migrações:**
+```bash
+docker compose run --rm --no-deps backend alembic history
+```
+
+- **Gerar uma migração:**
+```bash
+docker compose run --rm backend alembic revision --autogenerate -m "descricao da mudanca"
+```
+
+- **Revisar a migração gerada antes de aplicar:**
+
+  Antes de aplicar, abra o arquivo gerado em `alembic/versions/` e confira o conteúdo:
+  - Verifique se `upgrade()` e `downgrade()` fazem somente o que você espera.
+  - Lembre-se de que o `--autogenerate` pode errar ou gerar operações destrutivas, como `drop_table` ou `drop_column`. Não confie nele sem revisar.
+
+- **Aplicar as migrações pendentes:**
+```bash
+docker compose run --rm backend alembic upgrade head
+```
+
+> **Atenção:**
+> - As migrações são versionadas no Git e devem ser enviadas junto com o PR.
+> - Alterações aplicadas ao Supabase afetam o banco de desenvolvimento compartilhado. Todos devem ter cuidado antes de rodar `alembic upgrade head`.
