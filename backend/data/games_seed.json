@@ -1,0 +1,257 @@
+[
+  {
+    "name": "Ticket to Ride (Edição Base - EUA)",
+    "game_type": "tabuleiro",
+    "min_players": 2,
+    "max_players": 5,
+    "min_duration_minutes": 30,
+    "max_duration_minutes": 60,
+    "description": "Jogo familiar de estratégia leve em que os jogadores constroem rotas ferroviárias conectando cidades da América do Norte.",
+    "how_to_play": "Na sua vez, escolha uma ação: comprar cartas de vagão, usar cartas da mesma cor para reivindicar uma rota no mapa ou pegar novos bilhetes de destino. Você ganha pontos ao construir trechos e completar conexões secretas antes que os trens de alguém acabem.",
+    "publisher": "Days of Wonder",
+    "image_url": null,
+    "manual_url": null,
+    "sources": [
+      {"url": "https://www.daysofwonder.com", "accessed_at": "2026-12-16", "notes": "Edição base EUA (sem expansões)"}
+    ],
+    "image_credit": null
+  },
+  {
+    "name": "Azul (Edição Base)",
+    "game_type": "tabuleiro",
+    "min_players": 2,
+    "max_players": 4,
+    "min_duration_minutes": 30,
+    "max_duration_minutes": 45,
+    "description": "Jogo abstrato acessível e visualmente marcante sobre escolher azulejos coloridos para montar mosaicos com eficiência.",
+    "how_to_play": "A cada turno, pegue todos os azulejos de uma mesma cor de uma fábrica ou do centro da mesa e coloque-os em uma fileira do seu tabuleiro. No fim da rodada, fileiras completas vão para a parede e rendem pontos, enquanto peças excedentes geram penalidades.",
+    "publisher": "Next Move Games",
+    "image_url": null,
+    "manual_url": null,
+    "sources": [
+      {"url": "https://www.nextmovegames.com", "accessed_at": "2026-12-16", "notes": "Edição base de 2017"}
+    ],
+    "image_credit": null
+  },
+  {
+    "name": "Carcassonne (3ª Edição)",
+    "game_type": "tabuleiro",
+    "min_players": 2,
+    "max_players": 5,
+    "min_duration_minutes": 35,
+    "max_duration_minutes": 35,
+    "description": "Clássico para iniciantes no qual o mapa medieval é montado peça por peça enquanto os participantes disputam territórios.",
+    "how_to_play": "Compre uma peça de terreno e encaixe-a na mesa respeitando estradas, cidades e campos. Depois, você pode posicionar um de seus seguidores na peça recém-colocada para pontuar quando aquela estrutura for concluída ou no fim da partida.",
+    "publisher": "Hans im Glück",
+    "image_url": null,
+    "manual_url": null,
+    "sources": [
+      {"url": "https://www.hans-im-glueck.de", "accessed_at": "2026-12-16", "notes": "3ª edição base (2021)"}
+    ],
+    "image_credit": null
+  },
+  {
+    "name": "Catan (5ª Edição)",
+    "game_type": "tabuleiro",
+    "min_players": 3,
+    "max_players": 4,
+    "min_duration_minutes": 60,
+    "max_duration_minutes": 60,
+    "description": "Jogo de negociação e gerenciamento de recursos em uma ilha modular onde vence quem desenvolver sua colônia mais rápido.",
+    "how_to_play": "Role dois dados no início do turno para definir quais terrenos produzem recursos para os jogadores ao redor. Em seguida, negocie cartas com os adversários e gaste recursos para construir estradas, aldeias e cidades até alcançar 10 pontos de vitória.",
+    "publisher": "Catan Studio",
+    "image_url": null,
+    "manual_url": null,
+    "sources": [
+      {"url": "https://www.catan.com", "accessed_at": "2026-12-16", "notes": "5ª edição base (sem extensão para 5-6 jogadores)"}
+    ],
+    "image_credit": null
+  },
+  {
+    "name": "Pandemic (Edição Revisada)",
+    "game_type": "tabuleiro",
+    "min_players": 2,
+    "max_players": 4,
+    "min_duration_minutes": 45,
+    "max_duration_minutes": 45,
+    "description": "Jogo cooperativo em que toda a mesa atua como uma equipe de especialistas tentando conter quatro doenças ao redor do mundo.",
+    "how_to_play": "Cada pessoa tem uma habilidade única e faz até quatro ações por turno para viajar, tratar focos de infecção, construir centros de pesquisa ou trocar cartas. Após comprar cartas, novas cidades são infectadas; todos vencem juntos se descobrirem as quatro curas antes de o surto sair do controle.",
+    "publisher": "Z-Man Games",
+    "image_url": null,
+    "manual_url": null,
+    "sources": [
+      {"url": "https://www.zmangames.com", "accessed_at": "2026-12-16", "notes": "Edição revisada base (2013)"}
+    ],
+    "image_credit": null
+  },
+  {
+    "name": "Wingspan (Edição Base)",
+    "game_type": "tabuleiro",
+    "min_players": 1,
+    "max_players": 5,
+    "min_duration_minutes": 40,
+    "max_duration_minutes": 70,
+    "description": "Jogo estratégico de complexidade intermediária sobre atrair aves para sua reserva natural e criar combinações de efeitos.",
+    "how_to_play": "Ao longo de quatro rodadas, escolha jogar uma carta de ave em um dos três habitats ou ativar uma linha inteira do seu tabuleiro para obter comida, botar ovos ou comprar cartas. Quanto mais aves você adiciona, mais fortes ficam as ações daquela fileira.",
+    "publisher": "Stonemaier Games",
+    "image_url": null,
+    "manual_url": null,
+    "sources": [
+      {"url": "https://stonemaiergames.com", "accessed_at": "2026-12-16", "notes": "Edição base (2019), inclui modo solo"}
+    ],
+    "image_credit": null
+  },
+  {
+    "name": "Root (Edição Base)",
+    "game_type": "tabuleiro",
+    "min_players": 2,
+    "max_players": 4,
+    "min_duration_minutes": 60,
+    "max_duration_minutes": 90,
+    "description": "Jogo de estratégia assimétrica de alta complexidade em que facções de animais disputam o controle de uma floresta usando regras totalmente diferentes.",
+    "how_to_play": "Cada participante escolhe uma facção com seu próprio tabuleiro, objetivos e forma de pontuar, como construir oficinas, organizar rebeliões ou explorar ruínas. Os turnos seguem três fases — Alvorecer, Dia e Anoitecer — e ganha quem atingir 30 pontos ou cumprir uma carta de dominância.",
+    "publisher": "Leder Games",
+    "image_url": null,
+    "manual_url": null,
+    "sources": [
+      {"url": "https://ledergames.com", "accessed_at": "2026-12-16", "notes": "Edição base com 4 facções"}
+    ],
+    "image_credit": null
+  },
+  {
+    "name": "Terraforming Mars (Edição Base)",
+    "game_type": "tabuleiro",
+    "min_players": 1,
+    "max_players": 5,
+    "min_duration_minutes": 120,
+    "max_duration_minutes": 120,
+    "description": "Jogo longo e complexo no qual corporações competem para tornar Marte habitável elevando temperatura, oxigênio e oceanos.",
+    "how_to_play": "A cada geração, compre cartas de projetos e realize ações para aumentar sua produção de recursos, construir cidades, plantar florestas e melhorar as condições do planeta. Quando os três parâmetros globais atingem a meta, somam-se os pontos de terraformação, marcos, prêmios e cartas.",
+    "publisher": "FryxGames",
+    "image_url": null,
+    "manual_url": null,
+    "sources": [
+      {"url": "https://www.fryxgames.se", "accessed_at": "2026-12-16", "notes": "Edição base (2016), inclui modo solo"}
+    ],
+    "image_credit": null
+  },
+  {
+    "name": "UNO (Edição Clássica)",
+    "game_type": "cartas",
+    "min_players": 2,
+    "max_players": 10,
+    "min_duration_minutes": null,
+    "max_duration_minutes": null,
+    "description": "Jogo de cartas popular e muito fácil de aprender, focado em descartar toda a mão rapidamente usando cores, números e cartas de ação.",
+    "how_to_play": "No seu turno, jogue uma carta que combine com a cor ou o número da carta no topo do descarte, ou use uma carta especial para mudar a cor, inverter a ordem ou fazer o próximo comprar cartas. Se não puder jogar, compre uma carta; ao ficar com apenas uma na mão, avise dizendo UNO.",
+    "publisher": "Mattel",
+    "image_url": null,
+    "manual_url": null,
+    "sources": [
+      {"url": "https://shop.mattel.com", "accessed_at": "2026-12-16", "notes": "Edição clássica base (duração fixa não especificada pela editora)"}
+    ],
+    "image_credit": null
+  },
+  {
+    "name": "Dobble (Edição Clássica)",
+    "game_type": "cartas",
+    "min_players": 2,
+    "max_players": 8,
+    "min_duration_minutes": 15,
+    "max_duration_minutes": 15,
+    "description": "Jogo rápido de observação e reflexos com cartas redondas, ideal para crianças, iniciantes e grupos maiores.",
+    "how_to_play": "Qualquer par de cartas do baralho compartilha exatamente um símbolo igual, em tamanhos variados. Todos jogam ao mesmo tempo tentando identificar e falar em voz alta o símbolo em comum antes dos adversários para pegar ou descartar cartas conforme o minijogo escolhido.",
+    "publisher": "Zygomatic",
+    "image_url": null,
+    "manual_url": null,
+    "sources": [
+      {"url": "https://www.zygomatic-games.com", "accessed_at": "2026-12-16", "notes": "Edição clássica (55 cartas)"}
+    ],
+    "image_credit": null
+  },
+  {
+    "name": "Sushi Go! (Edição Base)",
+    "game_type": "cartas",
+    "min_players": 2,
+    "max_players": 5,
+    "min_duration_minutes": 15,
+    "max_duration_minutes": 15,
+    "description": "Jogo leve e veloz de escolha de cartas no qual os jogadores montam combinações de pratos japoneses.",
+    "how_to_play": "Todos escolhem simultaneamente uma carta da própria mão, revelam ao mesmo tempo e passam as cartas restantes para o vizinho. O processo continua até acabar a mão, repetindo-se por três rodadas; cada tipo de comida pontua de um jeito próprio, como conjuntos ou maiorias.",
+    "publisher": "Gamewright",
+    "image_url": null,
+    "manual_url": null,
+    "sources": [
+      {"url": "https://gamewright.com", "accessed_at": "2026-12-16", "notes": "Edição base original"}
+    ],
+    "image_credit": null
+  },
+  {
+    "name": "Exploding Kittens (Edição Original)",
+    "game_type": "cartas",
+    "min_players": 2,
+    "max_players": 5,
+    "min_duration_minutes": 15,
+    "max_duration_minutes": 15,
+    "description": "Jogo festivo de humor e sorte em que os participantes tentam sobreviver evitando comprar uma carta explosiva.",
+    "how_to_play": "Na sua vez, jogue quantas cartas de ação quiser para ver o topo do baralho, embaralhar ou pular turnos, e finalize comprando uma carta. Quem comprar um Gatinho Explosivo é eliminado, a menos que use uma carta de Desarmar e devolva a bomba ao monte em segredo.",
+    "publisher": "Exploding Kittens",
+    "image_url": null,
+    "manual_url": null,
+    "sources": [
+      {"url": "https://www.explodingkittens.com", "accessed_at": "2026-12-16", "notes": "Edição original base"}
+    ],
+    "image_credit": null
+  },
+  {
+    "name": "Coup (Edição Base)",
+    "game_type": "cartas",
+    "min_players": 2,
+    "max_players": 6,
+    "min_duration_minutes": 15,
+    "max_duration_minutes": 15,
+    "description": "Jogo curto de blefe e dedução no qual todos podem mentir sobre quais personagens têm em mãos para eliminar os rivais.",
+    "how_to_play": "Cada jogador começa com duas cartas secretas e duas moedas. No turno, realize uma ação comum ou afirme possuir um personagem para usar o poder dele; qualquer pessoa pode duvidar, e quem perder o desafio ou sofrer um golpe perde uma carta, sendo eliminado ao ficar sem nenhuma.",
+    "publisher": "Indie Boards & Cards",
+    "image_url": null,
+    "manual_url": null,
+    "sources": [
+      {"url": "https://indieboardsandcards.com", "accessed_at": "2026-12-16", "notes": "Edição base (sem expansão A Reforma)"}
+    ],
+    "image_credit": null
+  },
+  {
+    "name": "Jaipur (Edição 2019)",
+    "game_type": "cartas",
+    "min_players": 2,
+    "max_players": 2,
+    "min_duration_minutes": 30,
+    "max_duration_minutes": 30,
+    "description": "Duelo tático e acessível exclusivamente para dois jogadores sobre comprar, trocar e vender mercadorias no momento certo.",
+    "how_to_play": "Na sua vez, pegue cartas do mercado central (pegando uma mercadoria, trocando cartas ou levando todos os camelos) ou venda cartas iguais da sua mão para ganhar fichas de pontos. Quem vender primeiro ganha fichas mais valiosas e bônus por vendas maiores; vence quem conquistar duas rodadas.",
+    "publisher": "Space Cowboys",
+    "image_url": null,
+    "manual_url": null,
+    "sources": [
+      {"url": "https://www.spacecowboys.fr", "accessed_at": "2026-12-16", "notes": "Edição de 2019 (nova arte)"}
+    ],
+    "image_credit": null
+  },
+  {
+    "name": "7 Wonders (2ª Edição)",
+    "game_type": "cartas",
+    "min_players": 3,
+    "max_players": 7,
+    "min_duration_minutes": 30,
+    "max_duration_minutes": 30,
+    "description": "Jogo de estratégia de médio porte que acomoda grupos grandes sem ficar lento, pois todos escolhem suas cartas ao mesmo tempo.",
+    "how_to_play": "A partida dura três eras. Em cada turno, escolha uma carta da mão para construir uma estrutura, evoluir sua maravilha ou descartar por moedas, passando o restante ao vizinho. Você pontua investindo em comércio, ciência, poder militar contra vizinhos e construções civis.",
+    "publisher": "Repos Production",
+    "image_url": null,
+    "manual_url": null,
+    "sources": [
+      {"url": "https://www.rprod.com", "accessed_at": "2026-12-16", "notes": "2ª edição base (2020)"}
+    ],
+    "image_credit": null
+  }
+]
