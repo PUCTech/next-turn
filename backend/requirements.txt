@@ -29,4 +29,6 @@ websockets==17.4
 SQLAlchemy==2.1.8
 psycopg[binary]==3.3.8
 alembic==1.20.1
+Mako==1.4.3
+MarkupSafe==3.0.4
 

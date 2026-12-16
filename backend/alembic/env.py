@@ -31,7 +31,7 @@ config.set_main_option("sqlalchemy.url", database_url)
 
 # Metadados dos modelos sem try/execpt
 from app.db.base import Base
-
+import app.models  # registra os modelos
 target_metadata = Base.metadata
 
 
