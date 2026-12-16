@@ -1,10 +1,9 @@
-import pytest
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
-
 from app.db.session import engine
 from app.models.game import Game
-
+import pytest
+import uuid
 
 @pytest.fixture
 def db():
@@ -18,7 +17,12 @@ def db():
 
 
 def make(**kw):
-    data = dict(name="UNO", game_type="cartas", description="d", how_to_play="h")
+    data = dict(
+        name=f"test-game-{uuid.uuid4()}",
+        game_type="cartas",
+        description="d",
+        how_to_play="h",
+    )
     data.update(kw)
     return Game(**data)
 
@@ -43,6 +47,7 @@ def test_defaults_and_optional_nulls(db):
     dict(max_players=0),
     dict(min_players=5, max_players=2),
     dict(min_duration_minutes=-1),
+    dict(max_duration_minutes=0),
     dict(min_duration_minutes=60, max_duration_minutes=30),
 ])
 def test_invalid_values_rejected(db, kw):
@@ -52,15 +57,18 @@ def test_invalid_values_rejected(db, kw):
 
 
 def test_game_type_accepts_both_values(db):
-    db.add(make(name="A", game_type="tabuleiro"))
-    db.add(make(name="B", game_type="cartas"))
+    db.add(make(game_type="tabuleiro"))
+    db.add(make(game_type="cartas"))
     db.flush()
 
 
 def test_name_unique_normalized(db):
-    db.add(make(name="UNO"))
+    name = f"test-game-{uuid.uuid4()}"
+
+    db.add(make(name=name))
     db.flush()
-    db.add(make(name="  uno "))
+
+    db.add(make(name=f"  {name.upper()}  "))
     with pytest.raises(IntegrityError):
         db.flush()
 
